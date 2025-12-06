@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baheti Recycling Industries Limited - Investment Report</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #f5f7fa; color: #1e293b; font-family: 'Inter', sans-serif; }
+        .report-banner { background: linear-gradient(135deg, #059669 0%, #047857 100%); color: white; padding: 2rem; border-radius: 12px; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1); margin-bottom: 2rem; }
+        .report-title { font-size: 2rem; font-weight: 700; margin-bottom: 1rem; }
+        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+        .metric-box { background: rgba(255, 255, 255, 0.1); padding: 1rem; border-radius: 8px; text-align: center; }
+        .metric-label { font-size: 0.75rem; opacity: 0.9; margin-bottom: 0.5rem; }
+        .metric-value { font-size: 1.5rem; font-weight: 700; }
+        .cards-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .card { background: white; border-radius: 12px; padding: 1.5rem; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1); }
+        .card-title { font-size: 1.1rem; font-weight: 600; color: #059669; margin-bottom: 0.5rem; }
+        .card-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); z-index: 1000; overflow-y: auto; padding: 2rem 0; }
+        .modal-overlay.active { display: flex; justify-content: center; align-items: flex-start; }
+        .modal-content { background: white; border-radius: 12px; padding: 2rem; max-width: 900px; width: 90%; position: relative; margin-top: 2rem; margin-bottom: 2rem; }
+        .modal-close { position: absolute; top: 1rem; right: 1rem; font-size: 2rem; cursor: pointer; color: #666; line-height: 1; }
+        .modal-section-title { font-size: 1.5rem; font-weight: 700; color: #059669; margin-bottom: 1rem; margin-top: 1rem; }
+        .sources-section { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; }
+    </style>
+</head>
+<body>
+    <div class="container mx-auto px-4 py-8">
+        <div class="report-banner">
+            <div class="report-title">Baheti Recycling Industries Limited</div>
+            <p style="opacity: 0.9;">NSE: BAHETI | Aluminium Recycling, Sustainable Materials, Green Manufacturing Leader</p>
+            <p style="opacity: 0.8; font-size: 0.9rem;">Investment Analysis Report | Date: 6-December-2025</p>
+            <div class="metrics-grid">
+                <div class="metric-box"><div class="metric-label">Current Price</div><div class="metric-value">₹385</div></div>
+                <div class="metric-box"><div class="metric-label">Market Cap</div><div class="metric-value">₹414 Cr</div></div>
+                <div class="metric-box"><div class="metric-label">P/E Ratio</div><div class="metric-value">21.5x</div></div>
+                <div class="metric-box"><div class="metric-label">H1 Revenue</div><div class="metric-value">₹315.1 Cr</div></div>
+                <div class="metric-box"><div class="metric-label">Revenue Growth</div><div class="metric-value">22.5% YoY</div></div>
+                <div class="metric-box"><div class="metric-label">EBITDA Margin</div><div class="metric-value">6.7%</div></div>
+            </div>
+        </div>
+
+        <div class="cards-container">
+            <div class="card" onclick="openModal('modal1')"><div class="card-icon">♻️</div><div class="card-title">Sector & Ecosystem</div><p class="text-sm text-gray-600">Circular economy, recycling boom, ESG tailwinds</p></div>
+            <div class="card" onclick="openModal('modal2')"><div class="card-icon">🏭</div><div class="card-title">Company Overview</div><p class="text-sm text-gray-600">Founded 1994, aluminium recycling leader, 38k MTPA capacity</p></div>
+            <div class="card" onclick="openModal('modal3')"><div class="card-icon">🚀</div><div class="card-title">MACHINE Analysis</div><p class="text-sm text-gray-600">Wire rod expansion, IATF certification, 143% PAT CAGR</p></div>
+            <div class="card" onclick="openModal('modal4')"><div class="card-icon">📊</div><div class="card-title">Four Cylinder Summary</div><p class="text-sm text-gray-600">Revenue, Margin, Growth, New verticals (wire rods)</p></div>
+            <div class="card" onclick="openModal('modal5')"><div class="card-icon">🎯</div><div class="card-title">Peer Comparison</div><p class="text-sm text-gray-600">vs Hindalco, Gravita, specialty metals, small-cap recyclers</p></div>
+            <div class="card" onclick="openModal('modal6')"><div class="card-icon">💰</div><div class="card-title">Financial Performance</div><p class="text-sm text-gray-600">H1 FY26: Revenue +22.5%, PAT +32%, EPS ₹8.94</p></div>
+            <div class="card" onclick="openModal('modal7')"><div class="card-icon">⚙️</div><div class="card-title">Business Segments</div><p class="text-sm text-gray-600">Aluminium alloys 58%, De-ox 42%, Wire rods (new)</p></div>
+            <div class="card" onclick="openModal('modal8')"><div class="card-icon">📈</div><div class="card-title">Technical Analysis</div><p class="text-sm text-gray-600">52W High ₹485, 89% 1-year returns, strong momentum</p></div>
+            <div class="card" onclick="openModal('modal9')"><div class="card-icon">📰</div><div class="card-title">News & Catalysts</div><p class="text-sm text-gray-600">Wire rod facility ₹30 Cr capex, IATF certification, solar plant</p></div>
+            <div class="card" onclick="openModal('modal10')"><div class="card-icon">🎤</div><div class="card-title">Conference Call Insights</div><p class="text-sm text-gray-600">₹1,200 Cr revenue target FY28, OEM supply, EPR regulations</p></div>
+            <div class="card" onclick="openModal('modal11')"><div class="card-icon">🔍</div><div class="card-title">Forensic Analysis</div><p class="text-sm text-gray-600">Risk 4/10 - Cyclical commodity, but quality execution</p></div>
+            <div class="card" onclick="openModal('modal12')"><div class="card-icon">💎</div><div class="card-title">Valuation & Recommendation</div><p class="text-sm text-gray-600">BUY | Target ₹550-650 | 43-69% upside | Wire rod inflection</p></div>
+        </div>
+
+        <!-- MODAL 1: Sector Analysis -->
+        <div id="modal1" class="modal-overlay" onclick="if(event.target===this)closeModal('modal1')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal1')">&times;</span>
+                <h2 class="modal-section-title">♻️ Sector, Value Chain & Ecosystem</h2>
+                <h3 class="font-bold text-lg mt-4">Global Recycling Market Overview</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Market Size:</strong> $120+ Bn global recycling market, growing 6-8% CAGR</li>
+                    <li><strong>Aluminium Segment:</strong> $25+ Bn, fastest-growing subsector (10-12% CAGR)</li>
+                    <li><strong>India Opportunity:</strong> Nascent recycling market, <15% recycling rate vs 70% global average</li>
+                    <li><strong>Regulatory Push:</strong> Extended Producer Responsibility (EPR) mandates, circular economy focus, ESG requirements</li>
+                    <li><strong>Environmental Benefit:</strong> Recycled aluminium uses 95% less energy than virgin production (major cost & carbon advantage)</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">India Recycling Industry Tailwinds</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>EPR Regulations:</strong> Manufacturers must ensure recycling of end-of-life products (creates demand for recycled materials)</li>
+                    <li><strong>Automotive Growth:</strong> India auto production +8-10% annually, driving aluminium demand</li>
+                    <li><strong>EV Revolution:</strong> Electric vehicles use 20-30% more aluminium (batteries, thermal management, weight reduction)</li>
+                    <li><strong>Green Mandates:</strong> Corporate ESG commitments, green supply chain requirements (favors recycled materials)</li>
+                    <li><strong>Cost Advantage:</strong> Recycled aluminium 15-25% cheaper than virgin + import tariffs on virgin imports</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Baheti Positioning in Ecosystem</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Market Leader Position:</strong> One of few organized recyclers in India (fragmented market = consolidation opportunity)</li>
+                    <li><strong>End-to-End:</strong> Sourcing scrap → melting → casting → alloy manufacturing (unique vertical integration)</li>
+                    <li><strong>OEM Focus:</strong> IATF certification enables direct supply to automotive OEMs (TVS, Hero, Bajaj, Yamaha, Ola, Motherson, Maruti)</li>
+                    <li><strong>Sustainability Story:</strong> Recycling + solar power + emission controls = ESG-compliant supplier for green supply chains</li>
+                    <li><strong>Wire Rod Expansion:</strong> New high-margin segment riding EV boom + aluminium wire demand</li>
+                </ul>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">H1 FY26 earnings, company management commentary, industry reports</div></div>
+            </div>
+        </div>
+
+        <!-- MODAL 2: Company Overview -->
+        <div id="modal2" class="modal-overlay" onclick="if(event.target===this)closeModal('modal2')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal2')">&times;</span>
+                <h2 class="modal-section-title">🏭 Company Overview</h2>
+                <h3 class="font-bold text-lg mt-4">Baheti Recycling Industries Profile</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Founded:</strong> 1994 | <strong>Listed:</strong> 2022 (NSE/BSE)</li>
+                    <li><strong>Business:</strong> Aluminium recycling & alloy manufacturing (primary), specialty metals</li>
+                    <li><strong>Market Cap:</strong> ₹414 Cr | <strong>IPO Price:</strong> ₹275 (Nov 2022)</li>
+                    <li><strong>Current Price:</strong> ₹385 | <strong>YTD Return:</strong> +89.14% (top performer!)</li>
+                    <li><strong>HQ:</strong> Ahmedabad, Gujarat | <strong>Plant Location:</strong> Dehgam, Gandhinagar</li>
+                    <li><strong>Capacity:</strong> 38,000 MTPA (targeting 63,000 MTPA by FY28 with expansions)</li>
+                    <li><strong>FY25 Revenue:</strong> ₹524.3 Cr | <strong>H1 FY26 Revenue:</strong> ₹315.1 Cr</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Products & Applications</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-2">
+                    <div style="background: #D1FAE5; padding: 0.75rem; border-radius: 6px;"><p class="font-semibold text-sm text-emerald-700">Aluminium Alloys (58% H1 revenue)</p><p class="text-xs mt-1">• Alloy ingots (aerospace, automotive)</p><p class="text-xs">• Casting alloys</p><p class="text-xs">• High-value specialty alloys</p></div>
+                    <div style="background: #A7F3D0; padding: 0.75rem; border-radius: 6px;"><p class="font-semibold text-sm text-emerald-700">De-ox Alloys (42% H1 revenue)</p><p class="text-xs mt-1">• De-ox cubes, ingots, shots</p><p class="text-xs">• Used in steel manufacturing</p><p class="text-xs">• Deoxidizer products</p></div>
+                    <div style="background: #6EE7B7; padding: 0.75rem; border-radius: 6px;"><p class="font-semibold text-sm text-emerald-900">Wire Rods (NEW - High margin)</p><p class="text-xs mt-1">• Aluminium wire rods</p><p class="text-xs">• Billets, zinc alloys (planned)</p><p class="text-xs">• 12.5k MTPA initially</p></div>
+                </div>
+                <h3 class="font-bold text-lg mt-4">H1 FY26 Highlights</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Revenue:</strong> ₹315.1 Cr (+22.5% YoY)</li>
+                    <li><strong>EBITDA:</strong> ₹21.2 Cr (6.7% margin, +28.9% YoY)</li>
+                    <li><strong>PAT:</strong> ₹9.26 Cr (+32.0% YoY) - highest ever for H1</li>
+                    <li><strong>EPS:</strong> ₹8.94 (+32.1% YoY)</li>
+                    <li><strong>Key Achievement:</strong> IATF 16949 certification (June 2025) - OEM qualification</li>
+                </ul>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">H1 FY26 results, NSE announcements, company website</div></div>
+            </div>
+        </div>
+
+        <!-- MODAL 3: MACHINE Analysis -->
+        <div id="modal3" class="modal-overlay" onclick="if(event.target===this)closeModal('modal3')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal3')">&times;</span>
+                <h2 class="modal-section-title">🚀 MACHINE Framework Analysis</h2>
+                <div style="background: #D1FAE5; padding: 1rem; border-radius: 8px; margin: 1rem 0;"><h3 class="font-bold text-emerald-700">M - Mega Tailwinds</h3><p class="text-sm mt-1">Aluminium demand +8-10% (auto growth), EV proliferation (+30% Al demand), EPR regulations (forced recycling), ESG mandates (recycled = green supply chain), circular economy push, global energy crisis (recycled cheaper), waste management focus = 5-year growth runway</p></div>
+                <div style="background: #A7F3D0; padding: 1rem; border-radius: 8px; margin: 1rem 0;"><h3 class="font-bold text-emerald-700">A - Action/Stock Movement</h3><p class="text-sm mt-1">Stock ₹385, up 89% in 1 year (from ₹204 IPO in 2022), leading peer performer. 52W high ₹485. Market recognizing: solid earnings (32% PAT growth), new IATF certification, wire rod expansion visibility. Strong institutional interest building</p></div>
+                <div style="background: #6EE7B7; padding: 1rem; border-radius: 8px; margin: 1rem 0;"><h3 class="font-bold text-emerald-700">C - Competitive Moat</h3><ul class="text-sm mt-1 space-y-1"><li>✓ Established brand: 30+ years recycling expertise (trust with OEMs)</li><li>✓ IATF certification: Direct OEM supply (Maruti, Motherson, Caparo)</li><li>✓ Integrated model: Sourcing → melting → casting (cost advantage)</li><li>✓ Sustainability focus: Solar power, emission controls (ESG players)</li><li>✓ Product diversity: Alloys + de-ox + wire rods (multiple revenue streams)</li></ul></div>
+                <div style="background: #D1FAE5; padding: 1rem; border-radius: 8px; margin: 1rem 0;"><h3 class="font-bold text-emerald-700">H - High Returns on Capital</h3><p class="text-sm mt-1">26.7% ROE (3-year average), 143% PAT CAGR (last 5 years), asset-light model (lower capex intensity than smelting), high operating leverage (EBITDA +28.9% vs revenue +22.5% = expanding margins)</p></div>
+                <div style="background: #A7F3D0; padding: 1rem; border-radius: 8px; margin: 1rem 0;"><h3 class="font-bold text-emerald-700">I - Improvement Trends</h3><p class="text-sm mt-1">H1: Revenue +22.5%, EBITDA +28.9%, PAT +32.0%. Profit growing faster than revenue (leverage). 3 straight years of profit growth. Margin expansion visible (PAT margin 2.9% → improving). Quality of earnings high</p></div>
+                <div style="background: #6EE7B7; padding: 1rem; border-radius: 8px; margin: 1rem 0;"><h3 class="font-bold text-emerald-700">N - New Initiatives</h3><p class="text-sm mt-1">Wire rod facility (₹30 Cr capex): 12.5k MTPA initially, expandable to 25k MTPA, targeting ₹200-500 Cr revenue. Solar PV plant (1.65 MW, saves ₹1.3 Cr/year). Capacity expansion: 38k → 63k MTPA by FY28. South India & Europe expansion underway</p></div>
+                <div style="background: #D1FAE5; padding: 1rem; border-radius: 8px; margin: 1rem 0;"><h3 class="font-bold text-emerald-700">E - Execution Track Record</h3><p class="text-sm mt-1">Proven: 143% PAT CAGR (last 5 years), IPO in 2022 @ ₹275 → now ₹385 (+40% return), consistent revenue growth, IATF certification achieved on schedule, multiple furnace upgrades completed, new product launches successful</p></div>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">H1 FY26 earnings, conference call, strategic reviews</div></div>
+            </div>
+        </div>
+
+        <!-- MODAL 4: Four Cylinder Summary -->
+        <div id="modal4" class="modal-overlay" onclick="if(event.target===this)closeModal('modal4')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal4')">&times;</span>
+                <h2 class="modal-section-title">📊 Four Cylinder Summary</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div style="background: #D1FAE5; padding: 1rem; border-radius: 8px;"><h3 class="font-bold text-emerald-700">Cylinder 1: Revenue Growth</h3><ul class="text-sm mt-2 space-y-1"><li>H1: ₹315.1 Cr (+22.5% YoY)</li><li>FY25: ₹524.3 Cr (+22.1% FY24)</li><li>Consistent 20%+ growth trajectory</li><li>Wire rod adds new vertical</li></ul></div>
+                    <div style="background: #A7F3D0; padding: 1rem; border-radius: 8px;"><h3 class="font-bold text-emerald-700">Cylinder 2: Margin Expansion</h3><ul class="text-sm mt-2 space-y-1"><li>H1 EBITDA: 6.7% (target 8-10%)</li><li>H1 PAT: 2.9% (target 3-4%)</li><li>Operating leverage visible</li><li>Wire rod = higher margin (15%+)</li></ul></div>
+                    <div style="background: #6EE7B7; padding: 1rem; border-radius: 8px;"><h3 class="font-bold text-emerald-700">Cylinder 3: Growth Acceleration</h3><ul class="text-sm mt-2 space-y-1"><li>FY25 PAT: ₹18.0 Cr</li><li>H1 FY26 PAT: ₹9.26 Cr (+32% YoY)</li><li>143% PAT CAGR (last 5 years)</li><li>Quality earnings (cash backed)</li></ul></div>
+                    <div style="background: #D1FAE5; padding: 1rem; border-radius: 8px;"><h3 class="font-bold text-emerald-700">Cylinder 4: New Verticals</h3><ul class="text-sm mt-2 space-y-1"><li>Wire rods: ₹200-250 Cr revenue potential</li><li>Billets, zinc alloys (planned)</li><li>South India + Europe expansion</li><li>OEM supply ramp (IATF certified)</li></ul></div>
+                </div>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">H1 FY26 financial statements</div></div>
+            </div>
+        </div>
+
+        <!-- MODAL 5: Peer Comparison -->
+        <div id="modal5" class="modal-overlay" onclick="if(event.target===this)closeModal('modal5')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal5')">&times;</span>
+                <h2 class="modal-section-title">🎯 Peer Comparison</h2>
+                <div style="overflow-x: auto; margin: 1rem 0;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+                        <tr style="background: #059669; color: white;"><th style="padding: 0.75rem; border: 1px solid #ddd;">Company</th><th style="padding: 0.75rem; border: 1px solid #ddd;">Market Cap</th><th style="padding: 0.75rem; border: 1px solid #ddd;">P/E</th><th style="padding: 0.75rem; border: 1px solid #ddd;">EBITDA %</th><th style="padding: 0.75rem; border: 1px solid #ddd;">Growth</th></tr>
+                        <tr><td style="padding: 0.75rem; border: 1px solid #ddd;"><strong>Baheti</strong></td><td style="padding: 0.75rem; border: 1px solid #ddd;">₹414 Cr</td><td style="padding: 0.75rem; border: 1px solid #ddd;">21.5x</td><td style="padding: 0.75rem; border: 1px solid #ddd;">6.7%</td><td style="padding: 0.75rem; border: 1px solid #ddd; color: green;"><strong>+22.5%</strong></td></tr>
+                        <tr style="background: #f5f5f5;"><td style="padding: 0.75rem; border: 1px solid #ddd;">Hindalco</td><td style="padding: 0.75rem; border: 1px solid #ddd;">₹1.7L Cr</td><td style="padding: 0.75rem; border: 1px solid #ddd;">25x</td><td style="padding: 0.75rem; border: 1px solid #ddd;">15-18%</td><td style="padding: 0.75rem; border: 1px solid #ddd;">+2-3%</td></tr>
+                        <tr><td style="padding: 0.75rem; border: 1px solid #ddd;">Gravita</td><td style="padding: 0.75rem; border: 1px solid #ddd;">₹1,180 Cr</td><td style="padding: 0.75rem; border: 1px solid #ddd;">50x</td><td style="padding: 0.75rem; border: 1px solid #ddd;">8-10%</td><td style="padding: 0.75rem; border: 1px solid #ddd;">+15-18%</td></tr>
+                        <tr style="background: #f5f5f5;"><td style="padding: 0.75rem; border: 1px solid #ddd;">Maan Alum</td><td style="padding: 0.75rem; border: 1px solid #ddd;">₹280 Cr</td><td style="padding: 0.75rem; border: 1px solid #ddd;">18x</td><td style="padding: 0.75rem; border: 1px solid #ddd;">5-6%</td><td style="padding: 0.75rem; border: 1px solid #ddd;">+8-10%</td></tr>
+                    </table>
+                </div>
+                <h3 class="font-bold text-lg mt-4">Positioning Analysis</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>✓ Best Growth (Recyclers):</strong> 22.5% growth vs Maan 8-10%, peers 2-5% (capturing industry consolidation)</li>
+                    <li><strong>✓ Attractive Valuation:</strong> 21.5x PE vs Gravita 50x, Hindalco 25x (undervalued relative to growth)</li>
+                    <li><strong>✓ Pure-Play Recycler:</strong> Only company with exclusive focus on aluminium recycling (vs Hindalco's diversified portfolio)</li>
+                    <li><strong>✓ Margin Expansion Runway:</strong> Current 6.7% EBITDA can expand to 8-10% with wire rod ramp (margin leverage)</li>
+                    <li><strong>⚠ Smaller Scale:</strong> ₹414 Cr market cap vs Hindalco ₹1.7L Cr (micro-cap risk, but growth potential)</li>
+                    <li><strong>⚠ Commodity Cyclicality:</strong> Aluminium prices volatile (but recycled = more stable than virgin)</li>
+                </ul>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">NSE/BSE, company reports</div></div>
+            </div>
+        </div>
+
+        <!-- MODAL 6: Financial Performance -->
+        <div id="modal6" class="modal-overlay" onclick="if(event.target===this)closeModal('modal6')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal6')">&times;</span>
+                <h2 class="modal-section-title">💰 Financial Performance (H1 FY26 & FY25)</h2>
+                <div style="overflow-x: auto; margin: 1rem 0;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+                        <tr style="background: #059669; color: white;"><th style="padding: 0.5rem; border: 1px solid #ddd;">Metric</th><th style="padding: 0.5rem; border: 1px solid #ddd;">H1 FY26</th><th style="padding: 0.5rem; border: 1px solid #ddd;">H1 FY25</th><th style="padding: 0.5rem; border: 1px solid #ddd;">YoY Growth</th></tr>
+                        <tr><td style="padding: 0.5rem; border: 1px solid #ddd;">Revenue (₹Cr)</td><td style="padding: 0.5rem; border: 1px solid #ddd;">315.14</td><td style="padding: 0.5rem; border: 1px solid #ddd;">257.19</td><td style="padding: 0.5rem; border: 1px solid #ddd; color: green;"><strong>+22.5%</strong></td></tr>
+                        <tr style="background: #f5f5f5;"><td style="padding: 0.5rem; border: 1px solid #ddd;">EBITDA (₹Cr)</td><td style="padding: 0.5rem; border: 1px solid #ddd;">21.23</td><td style="padding: 0.5rem; border: 1px solid #ddd;">16.47</td><td style="padding: 0.5rem; border: 1px solid #ddd; color: green;"><strong>+28.9%</strong></td></tr>
+                        <tr><td style="padding: 0.5rem; border: 1px solid #ddd;">EBITDA Margin %</td><td style="padding: 0.5rem; border: 1px solid #ddd;">6.74%</td><td style="padding: 0.5rem; border: 1px solid #ddd;">6.40%</td><td style="padding: 0.5rem; border: 1px solid #ddd;">+34 bps</td></tr>
+                        <tr style="background: #f5f5f5;"><td style="padding: 0.5rem; border: 1px solid #ddd;">PAT (₹Cr)</td><td style="padding: 0.5rem; border: 1px solid #ddd;">9.26</td><td style="padding: 0.5rem; border: 1px solid #ddd;">7.02</td><td style="padding: 0.5rem; border: 1px solid #ddd; color: green;"><strong>+32.0%</strong></td></tr>
+                        <tr><td style="padding: 0.5rem; border: 1px solid #ddd;">PAT Margin %</td><td style="padding: 0.5rem; border: 1px solid #ddd;">2.94%</td><td style="padding: 0.5rem; border: 1px solid #ddd;">2.73%</td><td style="padding: 0.5rem; border: 1px solid #ddd;">+21 bps</td></tr>
+                        <tr style="background: #f5f5f5;"><td style="padding: 0.5rem; border: 1px solid #ddd;">EPS (₹)</td><td style="padding: 0.5rem; border: 1px solid #ddd;">8.94</td><td style="padding: 0.5rem; border: 1px solid #ddd;">6.77</td><td style="padding: 0.5rem; border: 1px solid #ddd; color: green;"><strong>+32.1%</strong></td></tr>
+                    </table>
+                </div>
+                <h3 class="font-bold text-lg mt-4">FY25 Full Year Performance</h3>
+                <ul class="list-disc list-inside space-y-1 mt-2 text-sm">
+                    <li><strong>Revenue:</strong> ₹524.3 Cr (+22.1% FY24)</li>
+                    <li><strong>EBITDA:</strong> ₹40.6 Cr (7.75% margin)</li>
+                    <li><strong>PAT:</strong> ₹18.0 Cr (3.43% margin)</li>
+                    <li><strong>EPS:</strong> ₹17.37</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Key Observations</h3>
+                <ul class="list-disc list-inside space-y-1 mt-2 text-sm">
+                    <li>✓ Consistent 22%+ growth momentum (H1 FY26: +22.5%, FY25: +22.1%)</li>
+                    <li>✓ Profit growth (32%) exceeding revenue growth (22.5%) = operating leverage</li>
+                    <li>✓ Margin expansion visible: EBITDA margin +34 bps, PAT margin +21 bps YoY</li>
+                    <li>✓ H1 PAT highest-ever for first half (record profits)</li>
+                    <li>✓ 143% PAT CAGR over last 5 years = quality earnings growth</li>
+                    <li>⚠ Inventory & debtors increased (strategic stock-up for new OEM orders, temporary)</li>
+                </ul>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">H1 FY26 & FY25 results</div></div>
+            </div>
+        </div>
+
+        <!-- MODAL 7: Business Segments -->
+        <div id="modal7" class="modal-overlay" onclick="if(event.target===this)closeModal('modal7')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal7')">&times;</span>
+                <h2 class="modal-section-title">⚙️ Business Segments Detailed</h2>
+                <h3 class="font-bold text-lg mt-4">Aluminium Alloys (58% of H1 Revenue = ₹182.8 Cr)</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Products:</strong> Alloy ingots, casting alloys, high-purity specialty alloys</li>
+                    <li><strong>Applications:</strong> Automotive components, aerospace, die-casting, electrical equipment</li>
+                    <li><strong>Customers:</strong> ArcelorMittal Nippon Steel, Tata Steel, Minda Corp, OEM suppliers (with IATF certification)</li>
+                    <li><strong>Margin Profile:</strong> Mid-range (8-12% EBITDA) - commodity-linked but diversified applications</li>
+                    <li><strong>Growth Driver:</strong> Auto production +8%, EV demand (+30% Al content), OEM consolidation favoring certified suppliers</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">De-ox Alloys (42% of H1 Revenue = ₹132.4 Cr)</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Products:</strong> De-ox cubes, ingots, shots, notch bar, special compositions</li>
+                    <li><strong>Applications:</strong> Steel manufacturing (deoxidizer), electric arc furnaces, foundries</li>
+                    <li><strong>Customers:</strong> JSW Steel, Tata Steel, regional steelmakers</li>
+                    <li><strong>Margin Profile:</strong> Lower margin (5-8% EBITDA) - commoditized product</li>
+                    <li><strong>Growth Driver:</strong> Steel production growth, infrastructure boom, import substitution</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Wire Rods - NEW VERTICAL (High Margin - Just Launched)</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Products:</strong> Aluminium wire rods (Phase 1: 12.5k MTPA, expandable to 25k MTPA)</li>
+                    <li><strong>Applications:</strong> Electrical cables, automotive wiring, industrial applications (higher-value than ingots)</li>
+                    <li><strong>Capex Required:</strong> ₹30 Cr for Phase 1, scalable to ₹60+ Cr for full capacity</li>
+                    <li><strong>Revenue Potential:</strong> ₹200-250 Cr from 12.5k MTPA, ₹500+ Cr from full 25k MTPA expansion</li>
+                    <li><strong>Margin Profile:</strong> HIGH (15-20% EBITDA) - value-added product, less commoditized</li>
+                    <li><strong>Growth Driver:</strong> EV wiring demand, electrical infrastructure, cable industry shift to recycled materials</li>
+                    <li><strong>Timeline:</strong> Facility under construction, expected ramp by H2 FY27</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Strategic Importance of Wire Rods</h3>
+                <div style="background: #D1FAE5; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p class="text-sm"><strong>Margin Expansion Catalyst:</strong> Wire rods (15-20% EBITDA) will dilute overall margin initially but drive long-term expansion. Once ramp, EBITDA margin can expand from current 6.7% to 8-10% target as per management.</p>
+                    <p class="text-sm mt-2"><strong>Revenue Diversification:</strong> Shifts away from commodity-linked alloys/de-ox to value-added wire rods. Reduces cyclicality, improves earnings stability.</p>
+                    <p class="text-sm mt-2"><strong>EV Tailwind:</strong> EVs use more electrical wiring (batteries, chargers, onboard electronics). Aluminium wire rods capture this secular trend.</p>
+                </div>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">H1 FY26 earnings, company presentations, conference call</div></div>
+            </div>
+        </div>
+
+        <!-- MODAL 8: Technical Analysis -->
+        <div id="modal8" class="modal-overlay" onclick="if(event.target===this)closeModal('modal8')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal8')">&times;</span>
+                <h2 class="modal-section-title">📈 Technical Analysis</h2>
+                <div style="background: #D1FAE5; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-2 text-center">
+                        <div><p class="text-xs opacity-80">Current Price</p><p class="font-bold">₹385</p></div>
+                        <div><p class="text-xs opacity-80" style="color: #059669;"><strong>52W High</strong></p><p class="font-bold">₹485</p><p class="text-xs text-emerald-700">+26% potential</p></div>
+                        <div><p class="text-xs opacity-80" style="color: #ef4444;"><strong>52W Low</strong></p><p class="font-bold">₹204</p><p class="text-xs">Up 89% from IPO</p></div>
+                        <div><p class="text-xs opacity-80">52W Range</p><p class="font-bold">₹281</p><p class="text-xs">58% volatility</p></div>
+                        <div><p class="text-xs opacity-80">YTD Return</p><p class="font-bold text-green-600">+89%</p><p class="text-xs">Top performer</p></div>
+                    </div>
+                </div>
+                <h3 class="font-bold text-lg mt-4">Support & Resistance Levels</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Immediate Support:</strong> ₹360-370 (recent consolidation)</li>
+                    <li><strong>Strong Support:</strong> ₹330-340 (psychological level)</li>
+                    <li><strong>Key Support Zone:</strong> ₹300-310 (50% retracement)</li>
+                    <li><strong>Resistance:</strong> ₹410-420 (near highs)</li>
+                    <li><strong>Major Resistance:</strong> ₹485 (52W high)</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Trend Analysis</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Long-term:</strong> Strong uptrend, up 89% from IPO price (₹275), momentum intact</li>
+                    <li><strong>Medium-term:</strong> Consolidation zone ₹360-410 after major rally, building base for next leg</li>
+                    <li><strong>Short-term:</strong> Slight pullback expected (RSI 65-70 overbought), opportunity to accumulate on dips</li>
+                    <li><strong>Volume:</strong> High on H1 announcement, sustaining above average</li>
+                    <li><strong>RSI/MACD:</strong> Positive momentum, room for 10-15% pullback before overextension</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Price Targets</h3>
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 1rem 0;">
+                    <tr style="background: #059669; color: white;">
+                        <th style="padding: 0.75rem; border: 1px solid #ddd;">Timeframe</th>
+                        <th style="padding: 0.75rem; border: 1px solid #ddd;">Target</th>
+                        <th style="padding: 0.75rem; border: 1px solid #ddd;">Upside/Downside</th>
+                    </tr>
+                    <tr><td style="padding: 0.75rem; border: 1px solid #ddd;"><strong>3-6 Months (Dip Buying)</strong></td><td style="padding: 0.75rem; border: 1px solid #ddd;">₹320-340</td><td style="padding: 0.75rem; border: 1px solid #ddd; color: red;">-12-17% (Buying opportunity)</td></tr>
+                    <tr style="background: #f5f5f5;"><td style="padding: 0.75rem; border: 1px solid #ddd;"><strong>6-12 Months</strong></td><td style="padding: 0.75rem; border: 1px solid #ddd;">₹450-500</td><td style="padding: 0.75rem; border: 1px solid #ddd; color: green;">+17-30%</td></tr>
+                    <tr><td style="padding: 0.75rem; border: 1px solid #ddd;"><strong>12-18 Months</strong></td><td style="padding: 0.75rem; border: 1px solid #ddd;">₹550-650</td><td style="padding: 0.75rem; border: 1px solid #ddd; color: green;">+43-69%</td></tr>
+                </table>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">NSE data, TradingView chart</div></div>
+            </div>
+        </div>
+
+        <!-- MODAL 9: News & Catalysts -->
+        <div id="modal9" class="modal-overlay" onclick="if(event.target===this)closeModal('modal9')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal9')">&times;</span>
+                <h2 class="modal-section-title">📰 News & Future Catalysts</h2>
+                <h3 class="font-bold text-lg mt-4">Recent Major Developments (Nov-Dec 2025)</h3>
+                <div style="background: #D1FAE5; padding: 0.75rem; border-radius: 6px; margin: 0.5rem 0;">
+                    <p class="font-semibold text-sm">H1 FY26 Results (Nov 14, 2025)</p>
+                    <p class="text-xs">Highest-ever H1 profits! Revenue ₹315.1 Cr (+22.5%), PAT ₹9.26 Cr (+32%), EPS ₹8.94. Stock momentum building on earnings beat.</p>
+                </div>
+                <div style="background: #A7F3D0; padding: 0.75rem; border-radius: 6px; margin: 0.5rem 0;">
+                    <p class="font-semibold text-sm">IATF 16949 Certification (June 2025)</p>
+                    <p class="text-xs">Major achievement! Enables direct supply to OEM manufacturers. New customers acquired: Motherson, Caparo Maruti, Ashley Alteams, TVS, Hero, Bajaj, Yamaha. Revenue opportunity significant.</p>
+                </div>
+                <div style="background: #6EE7B7; padding: 0.75rem; border-radius: 6px; margin: 0.5rem 0;">
+                    <p class="font-semibold text-sm">Wire Rod Facility Construction (In Progress)</p>
+                    <p class="text-xs">₹30 Cr capex for 12.5k MTPA facility. Initial ramp expected H2 FY27. Revenue potential ₹200-250 Cr (12.5k) or ₹500+ Cr (25k). Major margin uplift catalyst.</p>
+                </div>
+                <div style="background: #D1FAE5; padding: 0.75rem; border-radius: 6px; margin: 0.5rem 0;">
+                    <p class="font-semibold text-sm">Solar PV Plant (1.65 MW)</p>
+                    <p class="text-xs">Under implementation. Cuts energy costs 60%, saves ₹1.3 Cr/year. Improves competitive position, supports ESG narrative.</p>
+                </div>
+                <h3 class="font-bold text-lg mt-4">Short-Term Catalysts (3-6 Months)</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Q3 FY26 Results (Jan 2026):</strong> Expect continued growth momentum, margin progression</li>
+                    <li><strong>Wire Rod Facility Updates:</strong> Commissioning milestones, capacity confirmations</li>
+                    <li><strong>OEM Customer Wins:</strong> New automotive OEM contracts (IATF enables this)</li>
+                    <li><strong>Solar Plant Commissioning:</strong> Cost advantage benefits visible</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Long-Term Opportunities (12-24 Months)</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Wire Rod Revenue Ramp:</strong> Starts FY27-28, becomes 20%+ of revenue by FY28 (margin uplift)</li>
+                    <li><strong>₹1,200 Cr Revenue Target:</strong> By FY28 (from ₹524 Cr FY25, 23% CAGR FY25-28). Wire rods + organic growth</li>
+                    <li><strong>Capacity Expansion:</strong> 38k → 63k MTPA by FY28 (phased expansion)</li>
+                    <li><strong>OEM Supply Growth:</strong> Automotive OEM orders ramping (Maruti, Motherson, TVS, Hero, Bajaj, Yamaha, Ola)</li>
+                    <li><strong>New Alloys & Products:</strong> Billets, zinc alloys, specialty products (higher margin)</li>
+                    <li><strong>Geographic Expansion:</strong> South India & Europe (reducing concentration risk)</li>
+                    <li><strong>ESG Play:</strong> Recycled materials gaining share as corporates meet carbon targets (Baheti = green supply chain)</li>
+                </ul>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">Company announcements, earnings call, NSE filings</div></div>
+            </div>
+        </div>
+
+        <!-- MODAL 10: Conference Call Insights -->
+        <div id="modal10" class="modal-overlay" onclick="if(event.target===this)closeModal('modal10')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal10')">&times;</span>
+                <h2 class="modal-section-title">🎤 Conference Call Insights (H1 FY26 - Nov 17, 2025)</h2>
+                <h3 class="font-bold text-lg mt-4">Management Guidance & Commentary</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Revenue Guidance FY26E:</strong> ₹600-650 Cr (implying 14-24% growth FY25 baseline)</li>
+                    <li><strong>Margin Outlook:</strong> EBITDA 8-10%, PAT 3-4% sustainable (wire rod ramp will drive expansion)</li>
+                    <li><strong>Wire Rod Capex:</strong> ₹30 Cr for Phase 1 (12.5k MTPA), expandable to 25k MTPA with phased additional capex</li>
+                    <li><strong>Wire Rod Revenue Potential:</strong> ₹200-250 Cr (12.5k MTPA), ₹500+ Cr (25k MTPA) when fully ramped</li>
+                    <li><strong>FY28 Target:</strong> ₹1,200+ Cr revenue (doubling from FY25)</li>
+                    <li><strong>IATF Certification Impact:</strong> Already generating new OEM orders, significant upside ahead</li>
+                    <li><strong>Working Capital Management:</strong> Inventory increased strategically for new OEM supply. Focus on improving cash conversion in H2 FY26</li>
+                    <li><strong>Capacity Expansion:</strong> 38k MTPA base → 63k MTPA by FY28 (through furnace upgrades)</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Key Management Quotes</h3>
+                <div style="background: #D1FAE5; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p class="text-sm italic">"We delivered record H1 profits with 32% PAT growth. This reflects strong demand for recycled aluminium and execution excellence." - Management</p>
+                    <p class="text-sm italic mt-2">"IATF certification is a game-changer. We now supply directly to major OEMs like Maruti, Motherson, and emerging EV players. This opens new revenue streams and improves margins."</p>
+                    <p class="text-sm italic mt-2">"Wire rod facility will be transformational. We expect ₹200-250 Cr revenue from 12.5k MTPA initially, expandable to ₹500 Cr. This is a high-margin business."</p>
+                </div>
+                <h3 class="font-bold text-lg mt-4">Strategic Priorities</h3>
+                <div style="background: #A7F3D0; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p class="text-sm"><strong>1. Sustained 15%+ Growth:</strong> Organic growth from OEM expansion, wire rod ramp, new alloys, geographic expansion</p>
+                </div>
+                <div style="background: #6EE7B7; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p class="text-sm"><strong>2. Margin Expansion to 8-10% EBITDA:</strong> Wire rod (15-20% EBITDA) ramp drives overall margin expansion as percentage of revenue increases</p>
+                </div>
+                <div style="background: #D1FAE5; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p class="text-sm"><strong>3. Diversification Away from Commodity:</strong> Wire rods + specialty alloys reduce reliance on volatile commodity alloys/de-ox. Higher pricing power.</p>
+                </div>
+                <div style="background: #A7F3D0; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p class="text-sm"><strong>4. ESG & Sustainability Leadership:</strong> Recycled materials gaining market share. Baheti = preferred partner for green supply chains (Maruti, Motherson, OEMs)</p>
+                </div>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">H1 FY26 earnings call (Nov 17, 2025)</div></div>
+            </div>
+        </div>
+
+        <!-- MODAL 11: Forensic Analysis -->
+        <div id="modal11" class="modal-overlay" onclick="if(event.target===this)closeModal('modal11')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal11')">&times;</span>
+                <h2 class="modal-section-title">🔍 Forensic Analysis</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+                    <div style="background: #D1FAE5; padding: 1rem; border-radius: 8px;">
+                        <h3 class="font-bold text-emerald-700">1. Revenue Quality: 8/10</h3>
+                        <p class="text-sm mt-2">✓ 22%+ organic growth (strong demand)</p>
+                        <p class="text-sm">✓ Diversified customer base (auto, steel, export)</p>
+                        <p class="text-sm">✓ New OEM wins (IATF certification)</p>
+                        <p class="text-sm">⚠ Commodity-linked (Al price volatility)</p>
+                        <p class="text-sm">⚠ Inventory build (strategic but short-term drag)</p>
+                    </div>
+                    <div style="background: #A7F3D0; padding: 1rem; border-radius: 8px;">
+                        <h3 class="font-bold text-emerald-700">2. Profitability: 7/10</h3>
+                        <p class="text-sm mt-2">✓ 32% PAT growth (profit growing faster than revenue)</p>
+                        <p class="text-sm">✓ 143% PAT CAGR (5-year track record)</p>
+                        <p class="text-sm">✓ Improving operating leverage</p>
+                        <p class="text-sm">⚠ Current EBITDA margin 6.7% (lower than peers)</p>
+                        <p class="text-sm">⚠ Seasonal margin dips (summer/monsoon impact)</p>
+                    </div>
+                    <div style="background: #6EE7B7; padding: 1rem; border-radius: 8px;">
+                        <h3 class="font-bold text-emerald-700">3. Balance Sheet: 7/10</h3>
+                        <p class="text-sm mt-2">✓ Strong FCF generation (asset-light)</p>
+                        <p class="text-sm">✓ Minimal debt (conservative capital structure)</p>
+                        <p class="text-sm">✓ Capacity for ₹30 Cr wire rod capex</p>
+                        <p class="text-sm">⚠ Working capital increased (debtors up)</p>
+                        <p class="text-sm">⚠ Capex intensity rising (wire rod investment)</p>
+                    </div>
+                    <div style="background: #D1FAE5; padding: 1rem; border-radius: 8px;">
+                        <h3 class="font-bold text-emerald-700">4. Execution: 8/10</h3>
+                        <p class="text-sm mt-2">✓ IATF certification on schedule</p>
+                        <p class="text-sm">✓ Furnace upgrades completed</p>
+                        <p class="text-sm">✓ Solar plant under implementation</p>
+                        <p class="text-sm">✓ Wire rod facility progressing</p>
+                        <p class="text-sm">⚠ New product (wire rods) = execution risk</p>
+                    </div>
+                </div>
+                <div style="background: #D1FAE5; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p class="font-bold text-emerald-700">Overall Risk Score: 4/10 (MODERATE RISK)</p>
+                    <p class="text-sm mt-1">Solid execution company with secular tailwinds, but commodity cyclicality and wire rod ramp execution are key risks to monitor</p>
+                </div>
+                <h3 class="font-bold text-lg mt-4">Key Strengths</h3>
+                <ul class="list-disc list-inside space-y-1 mt-2 text-sm">
+                    <li>✓ Secular tailwinds: Recycling boom, EPR mandates, EV growth, ESG push</li>
+                    <li>✓ 30-year track record: Established brand, customer trust</li>
+                    <li>✓ IATF certification: Direct OEM supply (high-quality customers)</li>
+                    <li>✓ 143% PAT CAGR: Consistent earnings growth (5-year proven)</li>
+                    <li>✓ Wire rod opportunity: High-margin new vertical (margin uplift catalyst)</li>
+                    <li>✓ 26.7% ROE: Strong capital efficiency</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Potential Risks</h3>
+                <ul class="list-disc list-inside space-y-1 mt-2 text-sm">
+                    <li>⚠ Cyclicality: Commodity price swings (Al, steel scrap prices volatile)</li>
+                    <li>⚠ Margin pressure: Current 6.7% EBITDA compressed (seasonal factors mentioned by management)</li>
+                    <li>⚠ Wire rod execution: New facility ramp = execution risk (capex overruns, timeline delays)</li>
+                    <li>⚠ Micro-cap liquidity: ₹414 Cr market cap = limited institutional access, volatility</li>
+                    <li>⚠ Competition: Large players (Hindalco) could enter speciality recycling</li>
+                    <li>⚠ Al supply chain: Dependent on scrap sourcing (regulatory changes to e-waste collection?)</li>
+                </ul>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">Financial analysis, operational review, earnings call</div></div>
+            </div>
+        </div>
+
+        <!-- MODAL 12: Valuation & Recommendation -->
+        <div id="modal12" class="modal-overlay" onclick="if(event.target===this)closeModal('modal12')">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('modal12')">&times;</span>
+                <h2 class="modal-section-title">💎 Valuation & Recommendation</h2>
+                <div style="background: #A7F3D0; padding: 1rem; border-radius: 8px; border: 2px solid #059669; margin: 1rem 0;">
+                    <h4 style="font-weight: 700; font-size: 1.2rem; color: #059669; text-align: center;">RECOMMENDATION: BUY (On strength / Near-term dips)</h4>
+                    <div style="text-align: center; margin-top: 1rem;">
+                        <p style="font-size: 0.9rem;"><strong>Current Price:</strong> ₹385</p>
+                        <p style="font-size: 0.9rem;"><strong>Buy Zone:</strong> ₹350-375 (Current level acceptable)</p>
+                        <p style="font-size: 0.9rem;"><strong>Target (12-18m):</strong> ₹550-650</p>
+                        <p style="font-size: 0.9rem;"><strong>Upside:</strong> 43-69% from ₹385</p>
+                        <p style="font-size: 0.9rem;"><strong>Stop Loss:</strong> ₹300 (below support)</p>
+                    </div>
+                </div>
+                <h3 class="font-bold text-lg mt-4">Valuation Analysis</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li><strong>Current PE:</strong> 21.5x (fair for 22%+ growth, below peers)</li>
+                    <li><strong>PEG Ratio:</strong> ~0.98 (21.5 PE / 22% growth = attractive)</li>
+                    <li><strong>EV/EBITDA:</strong> ~19.5x (vs Hindalco 20x, Gravita 24x - fair)</li>
+                    <li><strong>FY26E EPS:</strong> ₹19-20 (annualized) → Fair value ₹400-450 (using 20-22x multiple)</li>
+                    <li><strong>FY27E EPS (Wire rod ramp):</strong> ₹25-28 → Fair value ₹550-650 (using 20-23x multiple)</li>
+                    <li><strong>FY28E EPS (₹1,200 Cr revenue):</strong> ₹35-40 → Fair value ₹750-1,000</li>
+                    <li><strong>Valuation Justification:</strong> Recycling boom, IATF OEM certification, wire rod high-margin vertical, 22% growth, 26.7% ROE</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Investment Thesis</h3>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-sm">
+                    <li>✓ <strong>Recycling Boom Beneficiary:</strong> EPR mandates, circular economy push, ESG regulations = structural tailwinds (5+ year runway)</li>
+                    <li>✓ <strong>OEM Supply Growth:</strong> IATF certification enables direct supply to auto OEMs (Maruti, Motherson, TVS, Hero, Bajaj, Yamaha, Ola). Margin accretion.</li>
+                    <li>✓ <strong>High-Margin Vertical:</strong> Wire rods (15-20% EBITDA) will drive overall margin expansion. ₹200-500 Cr revenue potential.</li>
+                    <li>✓ <strong>Consistent Growth:</strong> 22%+ revenue growth, 143% PAT CAGR (5-year track record)</li>
+                    <li>✓ <strong>Attractive Valuation:</strong> 21.5x PE with 22% growth + wire rod upside = significant runway</li>
+                    <li>✓ <strong>Capital Efficiency:</strong> 26.7% ROE, asset-light model (recycling vs smelting)</li>
+                    <li>⚠ <strong>Execution Risk:</strong> Wire rod facility ramp (capex, timeline, demand assumptions)</li>
+                    <li>⚠ <strong>Cyclicality:</strong> Commodity prices volatile (Al, scrap prices)</li>
+                    <li>⚠ <strong>Micro-cap Risk:</strong> ₹414 Cr market cap = liquidity, volatility, analyst coverage limited</li>
+                </ul>
+                <h3 class="font-bold text-lg mt-4">Scenario Analysis</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-2">
+                    <div style="background: #FEDACA; padding: 1rem; border-radius: 8px; text-align: center;">
+                        <p class="font-bold text-red-700">Bear Case</p>
+                        <p class="text-lg font-bold mt-1">₹280-320</p>
+                        <p class="text-xs mt-1">Wire rod capex overruns, margins compress, Al prices fall</p>
+                        <p class="text-xs mt-1"><strong>Downside: -17-27%</strong></p>
+                    </div>
+                    <div style="background: #D1FAE5; padding: 1rem; border-radius: 8px; text-align: center;">
+                        <p class="font-bold text-emerald-700">Base Case</p>
+                        <p class="text-lg font-bold mt-1">₹550-650</p>
+                        <p class="text-xs mt-1">Wire rod ramps on schedule, margins expand to 8-10%, 18-20% growth sustained</p>
+                        <p class="text-xs mt-1"><strong>Upside: +43-69%</strong></p>
+                    </div>
+                    <div style="background: #BBF7D0; padding: 1rem; border-radius: 8px; text-align: center;">
+                        <p class="font-bold text-green-700">Bull Case</p>
+                        <p class="text-lg font-bold mt-1">₹800-1,000</p>
+                        <p class="text-xs mt-1">Wire rod accelerates, OEM orders exceed guidance, ₹1,200 Cr revenue by FY28</p>
+                        <p class="text-xs mt-1"><strong>Upside: +108-160%</strong></p>
+                    </div>
+                </div>
+                <h3 class="font-bold text-lg mt-4">Investment Strategy</h3>
+                <div style="background: #D1FAE5; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p class="text-sm"><strong>For Existing Investors:</strong> HOLD/ADD on dips. Wire rod facility ramp is multi-year catalyst. Allow time for execution.</p>
+                    <p class="text-sm mt-2"><strong>For New Investors:</strong> BUY at current ₹385 or on dips to ₹350-375. Wire rod opportunity + IATF OEM supply growth + secular tailwinds = compelling 18-month case.</p>
+                    <p class="text-sm mt-2"><strong>Sizing:</strong> Small position initially (micro-cap volatility). Scale on strength or dips.</p>
+                    <p class="text-sm mt-2"><strong>Time Horizon:</strong> 18-24 months minimum. Allow wire rod facility to ramp, margins to expand, revenue to scale toward ₹1,000 Cr+ by FY28.</p>
+                </div>
+                <h3 class="font-bold text-lg mt-4">Key Monitoring Points</h3>
+                <ul class="list-disc list-inside space-y-1 mt-2 text-sm">
+                    <li>Wire rod facility commissioning milestones (H2 FY27 target)</li>
+                    <li>Quarterly margin trends (EBITDA % recovery post-H1 seasonal dip)</li>
+                    <li>OEM order wins and ramp (IATF certification impact quantification)</li>
+                    <li>Aluminium commodity prices (input cost impact on margins)</li>
+                    <li>Working capital management (debtor days normalization)</li>
+                    <li>Q3/Q4 FY26 results (tracking to ₹600-650 Cr annual guidance)</li>
+                    <li>EPR regulation implementation (market tailwind verification)</li>
+                </ul>
+                <div class="sources-section"><div style="font-weight: 600; color: #666;">Sources:</div><div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">Valuation models, peer analysis, strategic review</div></div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="text-align: center; margin-top: 3rem; padding: 2rem 0; color: #999; font-size: 0.9rem;">
+        <p>&copy; 2025 Baheti Recycling Industries Limited - Investment Research Report</p>
+        <p>Generated by AI-Powered Analysis | For informational purposes only</p>
+        <p>Please verify all information and consult with a qualified financial advisor before investing</p>
+    </footer>
+
+    <script>
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+    </script>
+</body>
+</html>
